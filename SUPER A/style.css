@@ -1,0 +1,293 @@
+:root {
+  --primary: #1e3a8a;
+  --primary-gradient: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+  --bg: #f8fafc;
+  --card-bg: #0f172a; /* Azul Noturno */
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border: #e5e7eb;
+  --success: #10b981;
+  --danger: #ef4444;
+  --radius: 20px;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+header {
+  background: var(--primary-gradient);
+  color: white;
+  padding: 3rem 1.5rem 6rem; /* Espaço extra embaixo para sobreposição */
+  text-align: center;
+  border-radius: 0 0 2.5rem 2.5rem;
+  box-shadow: var(--shadow-lg);
+  margin-bottom: 0;
+}
+
+header h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin: 0;
+}
+
+main {
+  max-width: 600px;
+  margin: -4rem auto 2rem; /* Sobe o conteúdo para cima do header */
+  padding: 0 1.5rem;
+  display: grid;
+  gap: 2rem;
+  position: relative;
+  z-index: 10;
+}
+
+.card {
+  background: var(--card-bg);
+  padding: 2rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: white;
+}
+
+h2 {
+  font-size: 1.25rem;
+  color: white;
+  border-bottom: 2px solid rgba(255,255,255,0.1);
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  margin-top: 0;
+  font-weight: 700;
+}
+
+/* --- CARDS DE RESUMO COLORIDOS --- */
+.resumo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.resumo div {
+  padding: 1.5rem 0.5rem;
+  border-radius: var(--radius);
+  text-align: center;
+  box-shadow: var(--shadow);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: transform 0.2s;
+}
+
+.resumo div:hover {
+  transform: translateY(-5px);
+}
+
+/* Cores vibrantes para cada card */
+.resumo div:nth-child(1) { /* Entradas */
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+.resumo div:nth-child(2) { /* Saídas */
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+.resumo div:nth-child(3) { /* Saldo */
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+}
+
+.resumo div span {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: white;
+  margin-top: 0.5rem;
+  word-break: break-word;
+}
+
+/* --- FORMULÁRIOS --- */
+input, select, button {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  margin-bottom: 1.25rem;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  font-size: 1rem;
+  background: #f8fafc;
+  color: var(--text-main);
+  transition: all 0.2s ease;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+  box-sizing: border-box; /* Garante que o padding não estoure a largura */
+}
+
+input:focus, select:focus {
+  outline: none;
+  background: white;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(30, 58, 138, 0.15);
+}
+
+button {
+  background: var(--primary-gradient);
+  color: white;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  box-shadow: 0 4px 6px -1px rgba(30, 58, 138, 0.3);
+  cursor: pointer;
+  border: none;
+  margin-bottom: 0;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(30, 58, 138, 0.4);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* --- LISTA DE REGISTROS --- */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  background: white;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+li.entrada { border-left: 6px solid var(--success); }
+li.saida { border-left: 6px solid var(--danger); }
+
+.li-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+
+.li-header span {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  background: #f1f5f9;
+  padding: 0.25rem 0.6rem;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.li-header strong {
+  font-size: 1.1rem;
+  color: var(--text-main);
+}
+
+.li-body {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #334155;
+  padding-left: 0.25rem;
+}
+
+.btn-delete {
+  background: #fee2e2;
+  color: #ef4444;
+  width: auto;
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  border-radius: 8px;
+  align-self: flex-end; /* Botão alinhado à direita */
+  margin-top: 0.5rem;
+  box-shadow: none;
+}
+
+.btn-delete:hover {
+  background: #fecaca;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Estilo da aba de acompanhante */
+details.acompanhante-tab {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 0.5rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+details.acompanhante-tab summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: #94a3b8;
+  padding: 0.5rem 0;
+  transition: color 0.2s;
+}
+
+details.acompanhante-tab[open] summary {
+  color: white;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Layout do Relatório com Gráfico */
+.relatorio-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.relatorio-grafico {
+  max-height: 250px;
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 600px) {
+  .relatorio-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tabela de Gestão Mensal */
+.tabela-gestao {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  color: white;
+}
+
+.tabela-gestao th, .tabela-gestao td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tabela-gestao th {
+  background: rgba(255, 255, 255, 0.05);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}

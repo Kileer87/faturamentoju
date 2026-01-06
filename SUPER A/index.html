@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Controle Financeiro Super A</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f172a">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>📅 Controle Financeiro Super A</h1>
+</header>
+
+<main>
+
+  <!-- RESUMO -->
+  <section class="resumo">
+    <div>💵 Entradas: R$ <span id="entradas">0</span></div>
+    <div>💸 Saídas: R$ <span id="saidas">0</span></div>
+    <div>📊 Saldo: R$ <span id="saldo">0</span></div>
+  </section>
+
+  <!-- CALENDÁRIO -->
+  <section class="card" id="card-calendario">
+    <h2>Calendário Diário</h2>
+    <input type="date" id="data">
+    
+    <input type="text" id="nome-aluno" placeholder="Nome do Aluno">
+    
+    <details class="acompanhante-tab">
+      <summary>👤 Acompanhantes & Extras</summary>
+      <input type="number" id="qtd-acompanhantes" placeholder="Qtd. Acompanhantes" min="0">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+        <input type="number" id="qtd-simples" placeholder="Qtd. Simples" min="0" oninput="atualizarPreco()">
+        <input type="number" id="qtd-combinado" placeholder="Qtd. Combinado" min="0" oninput="atualizarPreco()">
+      </div>
+    </details>
+
+    <input type="text" id="faculdade" placeholder="Faculdade">
+    <select id="tipo-servico" onchange="atualizarPreco()">
+      <option value="Nenhum">Nenhum</option>
+      <option value="Simples">Simples</option>
+      <option value="Combinado">Combinado</option>
+    </select>
+
+    <input type="number" id="valor" placeholder="Valor (R$)">
+    
+    <button onclick="salvar()">Salvar</button>
+  </section>
+
+  <!-- RELATÓRIO MENSAL -->
+  <section class="card">
+    <h2>Relatório por Faculdade</h2>
+    <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+      <input type="month" id="mes-relatorio" onchange="gerarRelatorio()" style="margin-bottom: 0;">
+      <button onclick="gerarPDF()" style="width: auto; margin-bottom: 0; background: #334155;">🖨️ Imprimir PDF</button>
+    </div>
+    <ul id="lista-relatorio"></ul>
+  </section>
+
+  <!-- RELATÓRIOS FINANCEIROS -->
+  <section class="card">
+    <h2>Relatórios Financeiros</h2>
+    
+    <div class="relatorio-container">
+      <div class="relatorio-dados">
+        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; margin-bottom: 1rem;">
+          <select id="tipo-relatorio-financeiro" onchange="atualizarInputRelatorio()">
+            <option value="diario">Diário</option>
+            <option value="mensal">Mensal</option>
+            <option value="anual">Anual</option>
+          </select>
+          
+          <div id="container-inputs-relatorio">
+            <input type="date" id="relatorio-data" onchange="calcularRelatorioFinanceiro()">
+            <input type="month" id="relatorio-mes" onchange="calcularRelatorioFinanceiro()" style="display:none">
+            <select id="relatorio-ano" onchange="calcularRelatorioFinanceiro()" style="display:none"></select>
+          </div>
+        </div>
+
+        <div style="margin-top: 1rem;">
+          <div>📈 Total Bruto: <strong id="relatorio-bruto">R$ 0,00</strong></div>
+          <div>📉 Líquido (-20%): <strong id="relatorio-liquido">R$ 0,00</strong></div>
+          <div style="margin-top: 0.5rem; font-size: 0.9rem; color: #94a3b8;">
+            Atendimentos: <strong id="relatorio-qtd" style="color: white;">0</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="relatorio-grafico">
+        <canvas id="grafico-mensal"></canvas>
+      </div>
+    </div>
+
+    <!-- Botão de Gestão Detalhada -->
+    <div style="margin-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem;">
+      <button onclick="gerarTabelaMensal()" style="background: #334155; width: 100%;">📋 Abrir Gestão Mensal Detalhada</button>
+      
+      <div id="tabela-gestao-container" style="display:none; margin-top: 1rem;">
+        <h3 id="titulo-tabela-gestao" style="text-align:center; margin-bottom:1rem; font-size: 1rem; color: white;"></h3>
+        <div style="overflow-x: auto;">
+          <table class="tabela-gestao">
+            <thead>
+              <tr>
+                <th>Mês</th>
+                <th>Bruto</th>
+                <th>Taxa (20%)</th>
+                <th>Líquido</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-gestao-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LISTA -->
+  <section class="card">
+    <h2>Registros</h2>
+    <ul id="lista"></ul>
+  </section>
+
+</main>
+
+<script src="app.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+
+</body>
+</html>
